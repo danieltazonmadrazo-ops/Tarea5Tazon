@@ -17,11 +17,12 @@ public class Cine {
     }
 
     public Cine(String nombre, String direccion) {
-        this(nombre, direccion, false);
+        this.nombre = nombre;
+        this.direccion = direccion;
     }
 
     public Cine(String direccion) {
-        this("", direccion, false);
+        this.direccion = direccion;
     }
 
     public String getNombre() {
@@ -64,5 +65,27 @@ public class Cine {
 
     public int contarPeliculas() {
         return peliculas.size();
+    }
+
+    public double venderEntrada(Pelicula pelicula, int cantidad) {
+        if (pelicula == null) {
+            throw new IllegalArgumentException("La película no puede ser nula.");
+        }
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que 0.");
+        }
+        if (!peliculas.contains(pelicula)) {
+            throw new IllegalArgumentException("La película no está en la cartelera de este cine.");
+        }
+
+        double precioUnitario = pelicula.getPrecio();
+        if (premium) {
+            precioUnitario *= 1.20;
+        }
+
+        double total = precioUnitario * cantidad;
+        System.out.println("Vendidas " + cantidad + " entrada(s) para \"" + pelicula.getTitulo()
+                + "\" en " + nombre + ". Total: " + total + " €");
+        return total;
     }
 }
